@@ -1,0 +1,16 @@
+services:
+  postgres-container:
+    image: postgres:16-alpine
+    container_name: pokemonbattle-db
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWD}
+      POSTGRES_DB: pokeDB
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - ./database/script.sql:/docker-entrypoint-initdb.d/script.sql
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
